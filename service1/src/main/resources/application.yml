@@ -1,0 +1,36 @@
+spring:
+  output:
+    ansi:
+      enabled: always
+  cloud:
+    consul:
+      config:
+        enabled: true
+        prefixes:
+        - config
+        default-context: application
+        profile-separator: "-"
+        format: yaml
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      service2:
+        failure-rate-threshold: 50
+        minimum-number-of-calls: 5
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+
+management:
+  endpoint:
+    metrics:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  prometheus:
+    metrics:
+      export:
+        enabled: true

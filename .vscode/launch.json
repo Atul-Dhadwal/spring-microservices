@@ -1,0 +1,34 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "GatewayApplication",
+            "request": "launch",
+            "mainClass": "com.ms.gateway.GatewayApplication"
+        },
+        {
+            "type": "java",
+            "name": "Service1Application",
+            "request": "launch",
+            "mainClass": "com.ms.service1.Service1Application",
+            "projectName": "service1"
+        },
+        {
+            "type": "java",
+            "name": "Service2Application-Instance1",
+            "request": "launch",
+            "mainClass": "com.ms.service2.Service2Application",
+            "projectName": "service2",
+            "args": "--server.port=8081 --instanceId=1"
+        },
+        {
+            "type": "java",
+            "name": "Service2Application-Instance2",
+            "request": "launch",
+            "mainClass": "com.ms.service2.Service2Application",
+            "projectName": "service2",
+            "args": "--server.port=8082 --instanceId=2"
+        }
+    ]
+}
